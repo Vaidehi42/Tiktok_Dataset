@@ -15,21 +15,27 @@ print(df.isnull().sum())
 print(df.isnull().sum().sum())
 print(df.duplicated())              #check for duplicate rows in a DataFrame,True (it's a copy of a previous row) or False (it is unique).
 print(df.duplicated().sum())
-print(df.drop_duplicates())        #remove duplicate rows from a DataFrame
+df = df.drop_duplicates()          #remove duplicate rows from a DataFrame
+print(df)
 #drop() removes specific rows or columns by their explicit names or index labels. By default, it removes rows (axis=0). You can also specify axis=1 to remove columns.
 #dropna()dropna automatically filters out rows or columns that contain missing or null values 
-print(df.dropna())
+df = df.dropna()
+print(df)
 df_sorted = df.sort_values(by=["video_view_count", "video_like_count"], ascending=[True, False])
 print(df_sorted.head())
 df["Total Engagement"]=df["video_like_count"]+df["video_share_count"]+df["video_comment_count"]
 print(df)
-df["Engagement Rate"] = (df["Total Engagement"] / df["video_view_count"]) * 100
+df["Engagement Rate"] = (df["Total Engagement"].div(df["video_view_count"].where(df["video_view_count"] != 0)).mul(100).fillna(0))
 print(df)
 columns = ["video_view_count", "video_like_count", "video_comment_count", "video_share_count"]
 print("Average")
-print( df[columns].mean)
-print( df[columns].max)
-print( df[columns].min)
-print( df[columns].median)
-print( df[columns].std)
+print(df[columns].mean())
+print("Maximum")
+print(df[columns].max())
+print("Minimum")
+print(df[columns].min())
+print("Median")
+print(df[columns].median())
+print("Standard deviation")
+print(df[columns].std())
 df.to_csv("cleaned.csv",index=False)
